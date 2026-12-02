@@ -1,0 +1,131 @@
+<div class="page-header">
+  <div>
+    <h1>Student List</h1>
+
+    <p>Manage all students</p>
+  </div>
+
+  <a routerLink="/students/add" class="add-btn"> + Add Student </a>
+</div>
+
+<!-- Search -->
+
+<div class="search-box">
+  <div class="search-item">
+    <label>Search by ID</label>
+
+    <input type="text" placeholder="Enter student ID" [(ngModel)]="searchId" />
+  </div>
+
+  <div class="search-item">
+    <label>Search by Name</label>
+
+    <input
+      type="text"
+      placeholder="Enter student name"
+      [(ngModel)]="searchName"
+    />
+  </div>
+
+  <button type="button" class="clear-btn" (click)="clearSearch()">Clear</button>
+</div>
+
+<!-- Table -->
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+
+        <th>Name</th>
+
+        <th>Surname</th>
+
+        <th>Age</th>
+
+        <th>Mobile</th>
+
+        <th>Category</th>
+
+        <th>Gender</th>
+
+        <th>Class</th>
+
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let student of filteredStudents">
+        <td>
+          {{ student.id }}
+        </td>
+
+        <td>
+          {{ student.name }}
+        </td>
+
+        <td>
+          {{ student.surname }}
+        </td>
+
+        <td>
+          {{ student.age }}
+        </td>
+
+        <td>
+          {{ student.mobile }}
+        </td>
+
+        <td>
+          <span class="category">
+            {{ student.category }}
+          </span>
+        </td>
+
+        <td>
+          {{ student.gender }}
+        </td>
+
+        <td>
+          {{ student.className }}
+        </td>
+
+        <td class="actions">
+          <!-- View -->
+
+          <a [routerLink]="['/students/view', student.id]" class="view-btn">
+            View
+          </a>
+
+          <!-- Edit -->
+
+          <a [routerLink]="['/students/edit', student.id]" class="edit-btn">
+            Edit
+          </a>
+
+          <!-- Delete -->
+
+          <button
+            type="button"
+            class="delete-btn"
+            (click)="deleteStudent(student.id)"
+          >
+            Delete
+          </button>
+        </td>
+      </tr>
+
+      <!-- No Data -->
+
+      <tr *ngIf="filteredStudents.length === 0">
+        <td colspan="9" class="no-data">
+          <h3>No Students Found</h3>
+
+          <p>Add a student to see the record here.</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

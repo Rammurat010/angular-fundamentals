@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <div class="logo">Student Management</div>
+
+  <div class="nav-links">
+    <a
+      routerLink="/students"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Students
+    </a>
+
+    <a routerLink="/students/add" routerLinkActive="active"> Add Student </a>
+  </div>
+</nav>

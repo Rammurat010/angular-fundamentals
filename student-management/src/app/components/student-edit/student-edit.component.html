@@ -1,0 +1,169 @@
+<div class="form-container" *ngIf="student">
+  <div class="form-header">
+    <h1>Edit Student</h1>
+
+    <p>Update student information</p>
+  </div>
+
+  <form (ngSubmit)="updateStudent()">
+    <div class="form-grid">
+      <!-- ID -->
+
+      <div class="form-group">
+        <label>Student ID</label>
+
+        <input type="number" name="id" [(ngModel)]="student.id" readonly />
+      </div>
+
+      <!-- Name -->
+
+      <div class="form-group">
+        <label>Name</label>
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="student.name"
+          placeholder="Enter name"
+        />
+      </div>
+
+      <!-- Surname -->
+
+      <div class="form-group">
+        <label>Surname</label>
+
+        <input
+          type="text"
+          name="surname"
+          [(ngModel)]="student.surname"
+          placeholder="Enter surname"
+        />
+      </div>
+
+      <!-- Age -->
+
+      <div class="form-group">
+        <label>Age</label>
+
+        <input
+          type="number"
+          name="age"
+          [(ngModel)]="student.age"
+          min="1"
+          max="100"
+        />
+      </div>
+
+      <!-- Mobile -->
+
+      <div class="form-group">
+        <label>Mobile</label>
+
+        <input
+          type="text"
+          name="mobile"
+          [(ngModel)]="student.mobile"
+          maxlength="10"
+        />
+      </div>
+
+      <!-- Category -->
+
+      <div class="form-group">
+        <label>Category</label>
+
+        <select name="category" [(ngModel)]="student.category">
+          <option value="General">General</option>
+
+          <option value="OBC">OBC</option>
+
+          <option value="SC">SC</option>
+
+          <option value="ST">ST</option>
+        </select>
+      </div>
+
+      <!-- Gender -->
+
+      <div class="form-group">
+        <label>Gender</label>
+
+        <div class="gender-box">
+          <label class="radio-label">
+            <input
+              type="radio"
+              name="gender"
+              value="Male"
+              [(ngModel)]="student.gender"
+            />
+
+            Male
+          </label>
+
+          <label class="radio-label">
+            <input
+              type="radio"
+              name="gender"
+              value="Female"
+              [(ngModel)]="student.gender"
+            />
+
+            Female
+          </label>
+
+          <label class="radio-label">
+            <input
+              type="radio"
+              name="gender"
+              value="Other"
+              [(ngModel)]="student.gender"
+            />
+
+            Other
+          </label>
+        </div>
+      </div>
+
+      <!-- Class -->
+
+      <div class="form-group">
+        <label>Class</label>
+
+        <select name="className" [(ngModel)]="student.className">
+          <option value="Class 1">Class 1</option>
+
+          <option value="Class 2">Class 2</option>
+
+          <option value="Class 3">Class 3</option>
+
+          <option value="Class 4">Class 4</option>
+
+          <option value="Class 5">Class 5</option>
+
+          <option value="Class 6">Class 6</option>
+
+          <option value="Class 7">Class 7</option>
+
+          <option value="Class 8">Class 8</option>
+
+          <option value="Class 9">Class 9</option>
+
+          <option value="Class 10">Class 10</option>
+
+          <option value="Class 11">Class 11</option>
+
+          <option value="Class 12">Class 12</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="update-btn">Update Student</button>
+
+      <button type="button" class="cancel-btn" (click)="cancel()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

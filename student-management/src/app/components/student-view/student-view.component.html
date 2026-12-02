@@ -1,0 +1,97 @@
+<div class="view-container">
+  <div class="view-header">
+    <div>
+      <h1>Student Details</h1>
+
+      <p>View complete student information</p>
+    </div>
+
+    <a routerLink="/students" class="back-btn"> ← Back </a>
+  </div>
+
+  <div *ngIf="student; else notFound">
+    <div class="student-card">
+      <div class="detail">
+        <span>Student ID</span>
+
+        <strong>
+          {{ student.id }}
+        </strong>
+      </div>
+
+      <div class="detail">
+        <span>Name</span>
+
+        <strong>
+          {{ student.name }}
+        </strong>
+      </div>
+
+      <div class="detail">
+        <span>Surname</span>
+
+        <strong>
+          {{ student.surname }}
+        </strong>
+      </div>
+
+      <div class="detail">
+        <span>Age</span>
+
+        <strong>
+          {{ student.age }}
+        </strong>
+      </div>
+
+      <div class="detail">
+        <span>Mobile</span>
+
+        <strong>
+          {{ student.mobile }}
+        </strong>
+      </div>
+
+      <div class="detail">
+        <span>Category</span>
+
+        <strong>
+          {{ student.category }}
+        </strong>
+      </div>
+
+      <div class="detail">
+        <span>Gender</span>
+
+        <strong>
+          {{ student.gender }}
+        </strong>
+      </div>
+
+      <div class="detail">
+        <span>Class</span>
+
+        <strong>
+          {{ student.className }}
+        </strong>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <a [routerLink]="['/students/edit', student.id]" class="edit-btn">
+        Edit Student
+      </a>
+
+      <a routerLink="/students" class="back-btn"> Back to List </a>
+    </div>
+  </div>
+
+  <ng-template #notFound>
+    <div class="not-found">
+      <h2>Student Not Found</h2>
+
+      <p>The requested student does not exist.</p>
+
+      <a routerLink="/students" class="back-btn"> Back to Students </a>
+    </div>
+  </ng-template>
+</div>
