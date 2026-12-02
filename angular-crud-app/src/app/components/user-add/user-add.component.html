@@ -1,0 +1,23 @@
+<div class="form-container">
+  <h2>Add User</h2>
+
+  <form (ngSubmit)="addUser()">
+    <label>First Name</label>
+
+    <input type="text" name="firstName" [(ngModel)]="user.firstName" required />
+
+    <label>Last Name</label>
+
+    <input type="text" name="lastName" [(ngModel)]="user.lastName" required />
+
+    <label>Email</label>
+
+    <input type="email" name="email" [(ngModel)]="user.email" required />
+
+    <label>Age</label>
+
+    <input type="number" name="age" [(ngModel)]="user.age" required />
+
+    <button type="submit">Add User</button>
+  </form>
+</div>

@@ -1,0 +1,74 @@
+<div class="container">
+  <div class="header">
+    <h2>User List</h2>
+
+    <a routerLink="/users/add" class="add-btn"> + Add User </a>
+  </div>
+
+  <!-- Search -->
+
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="Search by name or email..."
+    />
+  </div>
+
+  <!-- User Table -->
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+
+        <th>Name</th>
+
+        <th>Email</th>
+
+        <th>Age</th>
+
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (user of filteredUsers; track user.id) {
+        <tr>
+          <td>
+            {{ user.id }}
+          </td>
+
+          <td>
+            {{ user.firstName }}
+            {{ user.lastName }}
+          </td>
+
+          <td>
+            {{ user.email }}
+          </td>
+
+          <td>
+            {{ user.age }}
+          </td>
+
+          <td>
+            <a [routerLink]="['/users/edit', user.id]" class="edit-btn">
+              Edit
+            </a>
+
+            <button class="delete-btn" (click)="deleteUser(user.id!)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      }
+
+      @if (filteredUsers.length === 0) {
+        <tr>
+          <td colspan="5" class="no-data">No users found</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
